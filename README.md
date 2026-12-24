@@ -56,6 +56,8 @@ npm run preview
 2. `main` へ push する
 3. `.github/workflows/deploy.yml` がビルドして公開する
 
+Source が **Deploy from a branch** のままだと、未ビルドの `index.html` が配信されます。その場合ブラウザは `/src/main.tsx` を読みに行き、画面が真っ白になります。
+
 プロジェクトページのため、Vite の base は `/AudioStudio/` です。
 
 ## SEO と llms.txt
@@ -64,6 +66,7 @@ npm run preview
 
 - `index.html`: title / description / canonical / hreflang / OGP / Twitter Card / JSON-LD
 - `robots.txt` と `sitemap.xml`
+- Google Search Console 確認用の `google61749e7faf73ed1b.html`
 - `llms.txt`（llmstxt.org v2.1）、`llms-full.txt`、Markdown 版の `index.md` と `docs.md`
 - ドキュメントの正規URLは `/AudioStudio/docs`（旧 `#docs` はここへ寄せます）
 - 言語切替は `?lang=ja` などのクエリで共有できます

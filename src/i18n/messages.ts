@@ -141,7 +141,7 @@ const en = {
     'The layout works on phones. Confirm playback and export on iOS Safari and Android Chrome, because mobile browsers can limit AudioWorklet and downloads.',
   'docs.seoTitle': 'Public files',
   'docs.seo':
-    'This site publishes robots.txt, sitemap.xml, llms.txt, and Markdown pages for search engines and agents. The documentation URL is /docs. Language can be shared with ?lang=.',
+    'This site publishes robots.txt, sitemap.xml, llms.txt, Markdown pages, and a Google Search Console verification file. The documentation URL is /docs. Language can be shared with ?lang=.',
   'footer.counter': 'Page views',
   'error.unsupported': 'This file type is not supported.',
   'error.decode': 'The browser could not decode this audio file.',
@@ -246,7 +246,7 @@ const ja: Record<MessageKey, string> = {
     'スマートフォンでも操作できるレイアウトです。iOS Safari と Android Chrome では、AudioWorklet やダウンロード制限があるため実機確認を推奨します。',
   'docs.seoTitle': '公開ファイル',
   'docs.seo':
-    '検索エンジンとエージェント向けに robots.txt、sitemap.xml、llms.txt、Markdown ページを公開しています。ドキュメントのURLは /docs です。言語は ?lang= で共有できます。',
+    '検索エンジンとエージェント向けに robots.txt、sitemap.xml、llms.txt、Markdown ページ、Google Search Console の確認ファイルを公開しています。ドキュメントのURLは /docs です。言語は ?lang= で共有できます。',
   'footer.counter': '閲覧数',
   'error.unsupported': 'このファイル形式には対応していません。',
   'error.decode': 'ブラウザがこの音声ファイルをデコードできませんでした。',

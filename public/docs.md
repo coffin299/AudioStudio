@@ -48,6 +48,7 @@ Haas is off by default because it can cause phase issues.
 
 ## Related files
 
+- Google verification: https://coffin299.github.io/AudioStudio/google61749e7faf73ed1b.html
 - llms.txt: https://coffin299.github.io/AudioStudio/llms.txt
 - Home markdown: https://coffin299.github.io/AudioStudio/index.md
 - Source: https://github.com/coffin299/AudioStudio
