@@ -10,7 +10,7 @@ Canonical HTML page: https://coffin299.github.io/AudioStudio/docs
 4. Compare original and processed sound with A/B
 5. Export WAV or MP3
 
-Playback starts after a user gesture.
+Playback starts after a user gesture. Space toggles play and pause. Left and Right seek by 5 seconds, unless a slider or input is focused. Focused seek and volume sliders use 1 second and 0.05 steps.
 
 ## Supported formats
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useI18n } from '../i18n/useI18n'
 import { readCanvasPalette, THEME_EVENT } from '../theme'
 
 interface WaveformProps {
@@ -8,6 +9,7 @@ interface WaveformProps {
 }
 
 export function Waveform({ peaks, progress, onSeek }: WaveformProps) {
+  const { t } = useI18n()
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const [themeTick, setThemeTick] = useState(0)
 
@@ -43,20 +45,34 @@ export function Waveform({ peaks, progress, onSeek }: WaveformProps) {
     }
 
     const mid = height / 2
-    const playedX = width * progress
-    for (let x = 0; x < width; x += 1) {
-      const index = Math.floor((x / width) * peaks.length)
-      const peak = peaks[index] ?? 0
-      const bar = Math.max(1, peak * (height * 0.86))
-      context.fillStyle = x <= playedX ? palette.accent : palette.idle
-      context.fillRect(x, mid - bar / 2, 1, bar)
+    const drawBars = (color: string) => {
+      context.fillStyle = color
+      for (let x = 0; x < width; x += 1) {
+        const index = Math.floor((x / width) * peaks.length)
+        const peak = peaks[index] ?? 0
+        const bar = Math.max(1, peak * (height * 0.86))
+        // 1px 幅のピーク列だけを塗り、波形の形を残す
+        context.fillRect(x, mid - bar / 2, 1, bar)
+      }
     }
+
+    // 全体を未再生色で描いてから、再生済み範囲だけ色を差し替える
+    drawBars(palette.idle)
+    const playedX = width * progress
+    context.save()
+    context.beginPath()
+    context.rect(0, 0, playedX, height)
+    context.clip()
+    drawBars(palette.accent)
+    context.restore()
   }, [peaks, progress, themeTick])
 
   return (
     <canvas
       ref={canvasRef}
       className="waveform"
+      role="img"
+      aria-label={t('player.waveform')}
       onClick={(event) => {
         const rect = event.currentTarget.getBoundingClientRect()
         const ratio = (event.clientX - rect.left) / rect.width

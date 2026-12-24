@@ -68,6 +68,7 @@ const en = {
   'player.pause': 'Pause',
   'player.volume': 'Volume',
   'player.seek': 'Seek',
+  'player.waveform': 'Waveform. Click to seek.',
   'ab.original': 'Original',
   'ab.processed': 'Processed',
   'ab.label': 'A/B Compare',
@@ -126,7 +127,7 @@ const en = {
   'docs.title': 'Documentation',
   'docs.usageTitle': 'How to use',
   'docs.usage':
-    'Drop a local audio file, adjust effects while listening, compare original and processed sound, then export WAV or MP3.',
+    'Drop a local audio file, adjust effects while listening, compare original and processed sound, then export WAV or MP3. Space toggles play and pause. Left and Right seek by 5 seconds, except when a slider or input is focused.',
   'docs.formatTitle': 'Supported formats',
   'docs.format':
     'MP3 and WAV are widely supported. FLAC, OGG, and M4A depend on the browser decoder.',
@@ -195,6 +196,7 @@ const ja: Record<MessageKey, string> = {
   'player.pause': '一時停止',
   'player.volume': '音量',
   'player.seek': 'シーク',
+  'player.waveform': '波形。クリックでシークできます。',
   'ab.original': '加工前',
   'ab.processed': '加工後',
   'ab.label': 'A/B比較',
@@ -231,7 +233,7 @@ const ja: Record<MessageKey, string> = {
   'docs.title': 'ドキュメント',
   'docs.usageTitle': '使い方',
   'docs.usage':
-    '端末内の音声ファイルを読み込み、試聴しながらエフェクトを調整し、加工前と加工後を比較して WAV または MP3 で書き出します。',
+    '端末内の音声ファイルを読み込み、試聴しながらエフェクトを調整し、加工前と加工後を比較して WAV または MP3 で書き出します。Space で再生と一時停止、左右キーで 5 秒シークできます。スライダーや入力欄にフォーカスがあるときは、そちらの操作が優先されます。',
   'docs.formatTitle': '対応形式',
   'docs.format':
     'MP3 と WAV は広く再生できます。FLAC / OGG / M4A はブラウザのデコード対応に依存します。',

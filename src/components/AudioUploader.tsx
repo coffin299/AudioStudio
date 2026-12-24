@@ -54,7 +54,11 @@ export function AudioUploader({ metadata, onFile }: AudioUploaderProps) {
           type="file"
           accept={ACCEPTED_MIME}
           hidden
-          onChange={(event) => takeFile(event.target.files)}
+          onChange={(event) => {
+            takeFile(event.target.files)
+            // 同じファイルの再選択でも change が発火するよう値を空にする
+            event.target.value = ''
+          }}
         />
       </div>
       {metadata && (

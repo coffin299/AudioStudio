@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from 'react'
 import { useI18n } from '../i18n/useI18n'
 import type { CompareMode, PlaybackState } from '../types/audio'
 import { formatTime } from '../utils/format'
@@ -15,6 +16,9 @@ interface AudioPlayerProps {
   onCompare: (mode: CompareMode) => void
 }
 
+const SEEK_KEY_STEP = 1
+const VOLUME_KEY_STEP = 0.05
+
 export function AudioPlayer({
   peaks,
   playback,
@@ -28,6 +32,45 @@ export function AudioPlayer({
   const { t } = useI18n()
   const progress =
     playback.duration > 0 ? playback.currentTime / playback.duration : 0
+
+  const onSeekKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Home') {
+      // 先頭へ一気に戻す
+      event.preventDefault()
+      onSeek(0)
+      return
+    }
+    if (event.key === 'End') {
+      // 終端へ一気に進める
+      event.preventDefault()
+      onSeek(playback.duration)
+      return
+    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+      return
+    }
+    // ネイティブの 0.01 秒ステップを止め、1 秒単位で動かす
+    event.preventDefault()
+    const delta = event.key === 'ArrowRight' ? SEEK_KEY_STEP : -SEEK_KEY_STEP
+    const next = Math.min(
+      playback.duration,
+      Math.max(0, playback.currentTime + delta),
+    )
+    onSeek(next)
+  }
+
+  const onVolumeKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    const increase = event.key === 'ArrowRight' || event.key === 'ArrowUp'
+    const decrease = event.key === 'ArrowLeft' || event.key === 'ArrowDown'
+    if (!increase && !decrease) {
+      return
+    }
+    // ネイティブの 0.01 ステップを止め、0.05 単位で動かす
+    event.preventDefault()
+    const delta = increase ? VOLUME_KEY_STEP : -VOLUME_KEY_STEP
+    const next = Math.min(1, Math.max(0, playback.volume + delta))
+    onVolume(next)
+  }
 
   return (
     <section className="panel">
@@ -58,7 +101,11 @@ export function AudioPlayer({
             step={0.01}
             value={playback.currentTime}
             disabled={disabled}
+            aria-valuemin={0}
+            aria-valuemax={playback.duration || 0}
+            aria-valuenow={playback.currentTime}
             onChange={(event) => onSeek(Number(event.target.value))}
+            onKeyDown={onSeekKeyDown}
           />
         </label>
         <label className="slider-inline">
@@ -69,7 +116,9 @@ export function AudioPlayer({
             max={1}
             step={0.01}
             value={playback.volume}
+            disabled={disabled}
             onChange={(event) => onVolume(Number(event.target.value))}
+            onKeyDown={onVolumeKeyDown}
           />
         </label>
       </div>

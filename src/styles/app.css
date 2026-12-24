@@ -230,6 +230,14 @@ input[type='range'] {
   padding: 8px 12px;
 }
 
+button:disabled,
+.primary:disabled,
+.chip:disabled,
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .dropzone {
   border: 1px dashed var(--line);
   border-radius: 14px;
@@ -283,6 +291,15 @@ input[type='range'] {
 .eq-band {
   display: grid;
   gap: 6px;
+}
+
+.player-row .slider-inline {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.player-row .slider-inline input[type='range'] {
+  width: 100%;
 }
 
 .slider span,

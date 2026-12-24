@@ -11,6 +11,7 @@
 - 音声ファイルのローカル読み込み（アップロードなし）
 - ドラッグ＆ドロップ対応（MP3 / WAV / FLAC / OGG / M4A）
 - リアルタイム試聴と加工前 / 加工後の A/B 比較
+- Space で再生 / 一時停止、左右キーで 5 秒シーク（スライダー操作中はスライダー側を優先）
 - Preamp、10バンド EQ、Bass Boost、Stereo Width、Spatial Depth、Haas、Reverb、Compressor、Limiter
 - 標準プリセットと LocalStorage へのカスタム保存
 - WAV 16-bit / 24-bit、MP3 320 / 256 / 192 kbps 書き出し

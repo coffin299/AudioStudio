@@ -17,6 +17,7 @@ export function ABCompare({ mode, disabled, onChange }: ABCompareProps) {
         type="button"
         className={mode === 'original' ? 'chip active' : 'chip'}
         disabled={disabled}
+        aria-pressed={mode === 'original'}
         onClick={() => onChange('original')}
       >
         A · {t('ab.original')}
@@ -25,6 +26,7 @@ export function ABCompare({ mode, disabled, onChange }: ABCompareProps) {
         type="button"
         className={mode === 'processed' ? 'chip active' : 'chip'}
         disabled={disabled}
+        aria-pressed={mode === 'processed'}
         onClick={() => onChange('processed')}
       >
         B · {t('ab.processed')}

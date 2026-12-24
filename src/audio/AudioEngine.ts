@@ -31,7 +31,6 @@ export class AudioEngine {
   private workletReady = false
   private rafId = 0
   private onTick: ((state: PlaybackState) => void) | null = null
-  private endedNaturally = false
 
   /** UI へ再生位置を通知するコールバックを登録する */
   setTickHandler(handler: ((state: PlaybackState) => void) | null): void {
@@ -117,6 +116,7 @@ export class AudioEngine {
     if (this.playing) {
       return
     }
+    // 手動シークでも自然終了でも、終端なら先頭から再開する
     if (this.offset >= this.loaded.buffer.duration) {
       this.offset = 0
     }
@@ -148,14 +148,20 @@ export class AudioEngine {
     if (!this.loaded) {
       return
     }
-    const next = Math.min(
-      this.loaded.buffer.duration,
-      Math.max(0, time),
-    )
+    const duration = this.loaded.buffer.duration
+    // シーク先は 0 以上 duration 以下へ収める
+    const next = Math.min(duration, Math.max(0, time))
     const wasPlaying = this.playing
     this.stopSource()
-    this.offset = next
+    this.stopTicker()
     this.playing = false
+    // 終端へのシークは停止位置として残し、次の再生で先頭へ戻す
+    if (next >= duration) {
+      this.offset = duration
+      this.emitTick()
+      return
+    }
+    this.offset = next
     if (wasPlaying) {
       await this.play()
       return
@@ -250,38 +256,45 @@ export class AudioEngine {
       return
     }
     this.stopSource()
+    const duration = this.loaded.buffer.duration
+    // duration ちょうどの start は即終了や例外になりうるので直前へ収める
+    const startOffset = Math.min(
+      Math.max(0, offset),
+      Math.max(0, duration - 1e-4),
+    )
     const source = this.context.createBufferSource()
     source.buffer = this.toStereoBuffer(this.context, this.loaded.buffer)
     source.connect(this.dryGain)
     source.connect(this.chain.input)
-    this.endedNaturally = true
     source.onended = () => {
-      if (!this.endedNaturally) {
+      // 差し替え済みソースの遅延 ended で再生状態を壊さない
+      if (this.source !== source) {
         return
       }
       this.playing = false
-      this.offset = this.loaded?.buffer.duration ?? 0
+      this.offset = duration
       this.source = null
       this.emitTick()
     }
-    source.start(0, offset)
+    source.start(0, startOffset)
     this.source = source
     this.startedAt = this.context.currentTime
-    this.offset = offset
+    this.offset = startOffset
   }
 
   private stopSource(): void {
     if (!this.source) {
       return
     }
-    this.endedNaturally = false
+    const current = this.source
+    // 先に参照を外し、遅延 ended が現行ソースと一致しないようにする
+    this.source = null
     try {
-      this.source.stop()
+      current.stop()
     } catch {
       // 既に停止済みなら無視する
     }
-    this.source.disconnect()
-    this.source = null
+    current.disconnect()
   }
 
   private applyCompareGains(): void {

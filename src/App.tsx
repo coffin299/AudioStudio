@@ -67,6 +67,51 @@ function StudioApp() {
     setPage(next)
   }
 
+  useEffect(() => {
+    if (page !== 'home') {
+      return
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) {
+        return
+      }
+      const target = event.target
+      // 入力欄・スライダー・ボタン上では既存操作を優先する
+      if (target instanceof HTMLElement) {
+        if (
+          target.closest(
+            'input, textarea, select, button, [contenteditable="true"], [role="button"]',
+          )
+        ) {
+          return
+        }
+      }
+      if (event.code === 'Space') {
+        // 長押しのリピートで再生状態が往復しないようにする
+        if (event.repeat) {
+          return
+        }
+        // ページスクロールを止め、再生と一時停止を切り替える
+        event.preventDefault()
+        void studio.togglePlay()
+        return
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        void studio.seek(studio.playback.currentTime - 5)
+        return
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        void studio.seek(studio.playback.currentTime + 5)
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [page, studio])
+
   return (
     <div className="app-shell">
       <Header page={page} onNavigate={navigate} />

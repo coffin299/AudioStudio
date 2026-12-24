@@ -30,6 +30,7 @@ export function PresetSelector({
             <button
               type="button"
               className={preset.id === activeId ? 'chip active' : 'chip'}
+              aria-pressed={preset.id === activeId}
               onClick={() => onSelect(preset)}
             >
               {preset.custom
