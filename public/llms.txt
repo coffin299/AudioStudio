@@ -1,0 +1,37 @@
+# 12D Phonk Studio
+
+> Browser-only audio processing tool. Your audio never leaves your device. No upload, no account, and no external audio APIs.
+
+Base URL: https://coffin299.github.io/AudioStudio/
+
+12D Phonk Studio is a free, open-source web app. It applies Bass Boost, stereo widening, spatial processing, EQ, and related effects locally in the browser, then exports WAV or MP3.
+
+- Display name: 12D Phonk Studio
+- Repository and GitHub Pages path: AudioStudio
+- UI languages: Japanese, English, Korean, Traditional Chinese, Simplified Chinese
+- App license: Apache-2.0
+- MP3 encoding bundles LGPL-3.0 `@breezystack/lamejs`
+
+### Privacy
+
+Audio files are decoded and processed in the user's browser memory. The app does not upload audio, create accounts, or send audio to external APIs. Custom presets, locale, and theme are stored in LocalStorage only. Loading the app from GitHub Pages requires a network connection. Import, processing, and export run locally. The footer loads a page-view counter image from count.getloli.com; audio is not sent there.
+
+### Processing chain
+
+Preamp → 10-band EQ → Bass Boost → Stereo Width (M/S) → Spatial Depth → Haas → Reverb → Compressor → Limiter
+
+Haas is off by default because it can cause phase issues.
+
+## Pages
+
+Markdown versions of the public pages.
+
+- [Home](index.md): Product overview, features, privacy, and export formats
+- [Documentation](docs.md): Usage, supported formats, browser notes, and mobile caveats. HTML: /docs
+- [Full text](llms-full.txt): Combined overview for agents that prefer one file
+
+## Source and legal
+
+- [README](https://raw.githubusercontent.com/coffin299/AudioStudio/main/README.md): Japanese project README
+- [GitHub repository](https://github.com/coffin299/AudioStudio): Source code
+- [Apache License 2.0](https://github.com/coffin299/AudioStudio/blob/main/LICENSE): Application license
