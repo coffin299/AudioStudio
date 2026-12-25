@@ -65,7 +65,9 @@ export function AudioUploader({ metadata, onFile }: AudioUploaderProps) {
         <dl className="meta-grid">
           <div>
             <dt>{t('import.fileName')}</dt>
-            <dd>{metadata.fileName}</dd>
+            <dd className="meta-filename" title={metadata.fileName}>
+              {metadata.fileName}
+            </dd>
           </div>
           <div>
             <dt>{t('import.duration')}</dt>

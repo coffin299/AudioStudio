@@ -127,7 +127,7 @@ const en = {
   'docs.title': 'Documentation',
   'docs.usageTitle': 'How to use',
   'docs.usage':
-    'Drop a local audio file, adjust effects while listening, compare original and processed sound, then export WAV or MP3. Space toggles play and pause. Left and Right seek by 5 seconds, except when a slider or input is focused.',
+    'Drop a local audio file, adjust effects while listening, compare original and processed sound, then export WAV or MP3. Space toggles play and pause, including when a seek or volume slider is focused. Left and Right seek by 5 seconds, except when a slider or input is focused.',
   'docs.formatTitle': 'Supported formats',
   'docs.format':
     'MP3 and WAV are widely supported. FLAC, OGG, and M4A depend on the browser decoder.',
@@ -233,7 +233,7 @@ const ja: Record<MessageKey, string> = {
   'docs.title': 'ドキュメント',
   'docs.usageTitle': '使い方',
   'docs.usage':
-    '端末内の音声ファイルを読み込み、試聴しながらエフェクトを調整し、加工前と加工後を比較して WAV または MP3 で書き出します。Space で再生と一時停止、左右キーで 5 秒シークできます。スライダーや入力欄にフォーカスがあるときは、そちらの操作が優先されます。',
+    '端末内の音声ファイルを読み込み、試聴しながらエフェクトを調整し、加工前と加工後を比較して WAV または MP3 で書き出します。Space で再生と一時停止できます。シークや音量スライダーにフォーカスがあるときも Space は再生操作になります。左右キーで 5 秒シークできます。スライダー上の矢印キーと入力欄では、そちらの操作が優先されます。',
   'docs.formatTitle': '対応形式',
   'docs.format':
     'MP3 と WAV は広く再生できます。FLAC / OGG / M4A はブラウザのデコード対応に依存します。',

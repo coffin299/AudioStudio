@@ -33,7 +33,23 @@ export function AudioPlayer({
   const progress =
     playback.duration > 0 ? playback.currentTime / playback.duration : 0
 
+  const onSliderSpace = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.code !== 'Space') {
+      return false
+    }
+    // スライダー上の Space でページがスクロールしないようにする
+    event.preventDefault()
+    if (!event.repeat) {
+      // 長押し中は再生状態を往復させない
+      onToggle()
+    }
+    return true
+  }
+
   const onSeekKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (onSliderSpace(event)) {
+      return
+    }
     if (event.key === 'Home') {
       // 先頭へ一気に戻す
       event.preventDefault()
@@ -60,6 +76,9 @@ export function AudioPlayer({
   }
 
   const onVolumeKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (onSliderSpace(event)) {
+      return
+    }
     const increase = event.key === 'ArrowRight' || event.key === 'ArrowUp'
     const decrease = event.key === 'ArrowLeft' || event.key === 'ArrowDown'
     if (!increase && !decrease) {

@@ -19,7 +19,7 @@ No backend, database, account system, or external audio conversion API is used.
 - Local audio import with drag and drop
 - Formats: MP3, WAV, FLAC, OGG, M4A (decode support depends on the browser)
 - Real-time preview and A/B compare that keeps the playhead
-- Keyboard: Space play/pause, Left/Right ±5 seconds (sliders keep their own steps)
+- Keyboard: Space play/pause (also on seek/volume sliders), Left/Right ±5 seconds (slider arrows keep their own steps)
 - Effects: Preamp, 10-band EQ, Bass Boost, Stereo Width, Spatial Depth, Haas, Reverb, Compressor, Limiter
 - Built-in presets and custom presets saved in LocalStorage
 - Export: WAV 16-bit / 24-bit, MP3 320 / 256 / 192 kbps

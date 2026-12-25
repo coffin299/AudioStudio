@@ -263,8 +263,18 @@ input:disabled {
   font-size: 0.85rem;
 }
 
+.meta-grid > div {
+  min-width: 0;
+}
+
 .meta-grid dd {
   margin: 4px 0 0;
+}
+
+.meta-filename {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .waveform,
